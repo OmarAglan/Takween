@@ -2190,7 +2190,19 @@ commit = "$gitCommit"
         }
 
         # A real SDK from Baa's packager installs, reports its own root, and builds a program.
-        $baaRoot = Split-Path -Parent $baaStdlib
+        # A Baa build tree mirrors stdlib/ beside baa, so the checkout is the
+        # nearest ancestor that holds the packager, not the stdlib's parent.
+        $baaRoot = $null
+        $probe = Get-Item -LiteralPath $baaDirectory
+        while ($probe -and -not $baaRoot) {
+            if (Test-Path -LiteralPath (Join-Path $probe.FullName 'scripts/package_sdk.py')) {
+                $baaRoot = $probe.FullName
+            }
+            $probe = $probe.Parent
+        }
+        if (-not $baaRoot) {
+            throw 'Unable to locate scripts/package_sdk.py in an ancestor of the selected compiler.'
+        }
         $realSdkOut = Join-Path $tempRoot 'طقم حقيقي'
         $packageArgs = @('-I', '-X', 'utf8', (Join-Path $baaRoot 'scripts/package_sdk.py'), '--baa', $resolvedBaa,
             '--output-dir', $realSdkOut)

@@ -24,14 +24,14 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: OmarAglan/Baa
-          ref: dcf3a0ccf8652c627a07b8d7a704f69c6429018d
+          ref: 87514c6bb3189c5db3527fa54dc80d1db81f27c2
           path: Baa
 
       - name: Check out Nazm
         uses: actions/checkout@v5
         with:
           repository: OmarAglan/Nazm
-          ref: f58faf061278a610720881bde015f6e70bcbd0c7
+          ref: d421b213514351463a6f5a2a2815c5cd2ddd73df
           path: Nazm
 
       - name: Add Windows MinGW toolchain
@@ -105,13 +105,13 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: OmarAglan/Baa
-          ref: dcf3a0ccf8652c627a07b8d7a704f69c6429018d
+          ref: 87514c6bb3189c5db3527fa54dc80d1db81f27c2
           path: Baa
       - name: Check out Nazm
         uses: actions/checkout@v5
         with:
           repository: OmarAglan/Nazm
-          ref: f58faf061278a610720881bde015f6e70bcbd0c7
+          ref: d421b213514351463a6f5a2a2815c5cd2ddd73df
           path: Nazm
       - name: Install Inno Setup
         shell: pwsh
